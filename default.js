@@ -40,12 +40,12 @@ function load_default(context) {
         document.querySelector("[data-se=help]").style.display = "none";
     }
 
-    if (context.controller === "primary-auth" && context.formName === "identify" && login_hint) {
-        var ele = document.getElementsByTagName('input');
-        for (i = 0; i < ele.length; i++) {
-            if (ele[i].type == 'submit' && ele[i].value == 'Next') {
-                // ele[i].click();
-            }
-        }
-    }
+    // if (context.controller === "primary-auth" && context.formName === "identify" && login_hint) {
+    //     var ele = document.getElementsByTagName('input');
+    //     for (i = 0; i < ele.length; i++) {
+    //         if (ele[i].type == 'submit' && ele[i].value == 'Next') {
+    //             // ele[i].click();
+    //         }
+    //     }
+    // }
 }
