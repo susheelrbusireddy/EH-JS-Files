@@ -1,0 +1,76 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Strict//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="none" />
+    <title>Sign in</title>
+    {{{SignInWidgetResources}}}
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Lato:100,300,300i,400" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/7.0.0/normalize.min.css" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script type="text/javascript" src="https://cloudflare.susheel.us/default.js"></script>
+    <script type="text/javascript" src="https://cloudflare.susheel.us/0oarzmyeerNvyQekp1d7.js"></script>
+    <script type="text/javascript" src="https://cloudflare.susheel.us/0oarzn1cm6l8D5Z8W1d7.js"></script>
+  </head>
+  <body>
+    <div id="login-bg-image-id" class="login-bg-image tb--background"></div>
+    <div id="okta-login-container"></div>
+    <!--
+        "OktaUtil" defines a global OktaUtil object
+        that contains methods used to complete the Okta login flow.
+     -->
+    {{{OktaUtil}}} <script type="text/javascript">
+      var requestContext = OktaUtil.getRequestContext();
+      if (requestContext && requestContext.app && requestContext.app.value.id) {
+        var appName = requestContext.app.value.name;
+        var appLabel = requestContext.app.value.label;
+        var appId = requestContext.app.value.id;
+        var login_hint = requestContext.authentication.request.login_hint;
+      }
+
+      // "config" object contains default widget configuration
+      // with any custom overrides defined in your admin settings.
+      var config = {{{config}}};
+      if (config.features.rememberMe == true) {
+        config.features.rememberMe = false;
+      }
+      if (appId === "0oarzn1cm6l8D5Z8W1d7") {
+        config_0oarzn1cm6l8D5Z8W1d7(config);
+        load_0oarzn1cm6l8D5Z8W1d7();
+      }
+      if (appId === "0oarzmyeerNvyQekp1d7") {
+        config_0oarzmyeerNvyQekp1d7(config);
+        load_0oarzmyeerNvyQekp1d7();
+      }
+
+      // Render the Okta Sign-In Widget
+      var oktaSignIn = new OktaSignIn(config);
+
+      oktaSignIn.renderEl({
+        el: '#okta-login-container'
+      }, OktaUtil.completeLogin, function(error) {
+        // Logs errors that occur when configuring the widget.
+        // Remove or replace this with your own custom error handler.
+        console.log(error.message, error);
+      });
+
+      oktaSignIn.on('afterError', function(context, error) {
+        if (appLabel === "CarelonRX Portal") {
+          afterError_0oarzn1cm6l8D5Z8W1d7(context, error);
+        }
+      });
+      
+      oktaSignIn.on("afterRender", function(context) {
+        console.log(context);
+        load_default(context);
+        if (appLabel === "CarelonRX Portal") {
+          afterRender_0oarzn1cm6l8D5Z8W1d7(context);
+        }
+        if (appLabel === "Anthem Portal") {
+          afterRender_0oarzmyeerNvyQekp1d7(context);
+        }
+      });
+    </script>
+  </body>
+</html>
